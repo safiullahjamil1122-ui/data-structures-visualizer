@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Data Structures Visualizer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="glass-header">
+        <div class="logo">
+          <h1>DS <span>Visualizer</span></h1>
+        </div>
+        <nav class="ds-selector">
+          <button class="active" data-ds="array">Array</button>
+          <button data-ds="stack">Stack</button>
+          <button data-ds="queue">Queue</button>
+          <button data-ds="hash">Hash Table</button>
+          <button data-ds="tree">Tree (BST)</button>
+        </nav>
+      </header>
+
+      <main class="workspace">
+        <aside class="controls-panel glass-panel">
+          <h2>Controls</h2>
+          <div class="input-group" id="key-input-group" style="display: none;">
+            <label for="element-key">Key (Hash Table)</label>
+            <input type="text" id="element-key" placeholder="e.g. apple" autocomplete="off" />
+          </div>
+          
+          <div class="input-group">
+            <label for="element-value">Value</label>
+            <input type="text" id="element-value" placeholder="e.g. 42" autocomplete="off" />
+          </div>
+          
+          <div class="action-buttons" id="array-controls">
+            <button id="btn-insert-end" class="primary-btn">Insert End</button>
+            <button id="btn-insert-start" class="secondary-btn">Insert Start</button>
+            <button id="btn-remove-end" class="danger-btn">Remove End</button>
+            <button id="btn-remove-start" class="danger-btn">Remove Start</button>
+          </div>
+
+          <div class="action-buttons hidden" id="stack-controls">
+            <button id="btn-push" class="primary-btn">Push (Top)</button>
+            <button id="btn-pop" class="danger-btn">Pop (Top)</button>
+          </div>
+
+          <div class="action-buttons hidden" id="queue-controls">
+            <button id="btn-enqueue" class="primary-btn">Enqueue (Rear)</button>
+            <button id="btn-dequeue" class="danger-btn">Dequeue (Front)</button>
+          </div>
+
+          <div class="action-buttons hidden" id="hash-controls">
+            <button id="btn-hash-put" class="primary-btn">Put (Key, Value)</button>
+            <button id="btn-hash-remove" class="danger-btn">Remove by Key</button>
+          </div>
+
+          <div class="action-buttons hidden" id="tree-controls">
+            <button id="btn-tree-insert" class="primary-btn">Insert Node</button>
+            <button id="btn-tree-reset" class="danger-btn">Reset Tree</button>
+          </div>
+
+          <div class="status-box">
+            <p id="status-message">Ready.</p>
+          </div>
+        </aside>
+
+        <section class="canvas-area">
+          <div class="canvas-header">
+            <h2 id="current-ds-title">Array Visualization</h2>
+            <div class="complexity-badge" id="complexity-badge">O(1)</div>
+          </div>
+          
+          <div class="visualization-container" id="visualization-container">
+            <!-- Elements will be injected here via JS -->
+          </div>
+        </section>
+      </main>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
